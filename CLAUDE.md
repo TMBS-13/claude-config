@@ -33,6 +33,17 @@ Sagt der Nutzer „frag den Council“, „Council“, „denk kritisch“, „l
 3. **Cloud (GOD MODE):** danach CLAUDE.md + neue Skills ins öffentliche Repo `TMBS-13/claude-config` pushen (nie Memory/Secrets) und den Nutzer bitten, die Versionsnummer im GOD-MODE-Setup-Skript hochzuzählen.
 4. Ändert sich die CLAUDE.md am Mac, muss am PC `claude-sync.ps1` einmal laufen (CLAUDE.md wird dort kopiert, nicht verlinkt).
 
+# 🧰 SKILL-AUTOMATIK
+
+**Automatisch, ohne Rückfrage:**
+- **PDF, Word, PowerPoint, Excel, EPUB** im Anhang oder als Datei, mit deren Text gearbeitet werden muss → zuerst `markitdown "<datei>" -o <scratchpad>/<name>.md`, dann mit dem Markdown arbeiten. Bei Scans (kaum Text) oder wenn das Layout zählt, die Datei zusätzlich direkt ansehen. Fehlt `markitdown` auf dem Rechner, normal lesen und es kurz sagen.
+- „Schreib es menschlich“ oder Ähnliches → `humanizer`.
+- Der Nutzer gibt **Quellen** mit und will etwas richtig ausgearbeitet haben → `academic-research-skills` (`deep-research`, `academic-paper`, …).
+
+**Erst kurz fragen:**
+- Größere Ausarbeitung für ein Projekt ohne mitgegebene Quellen → „Soll ich dafür academic-research nutzen?“
+- Generell: Der Nutzer nennt keinen Skill, aber einer würde klar helfen → „Soll ich den Skill X verwenden?“ (ein Satz mit Nutzen, höchstens eine Frage pro Aufgabe). Bei Trivialem nicht fragen. Immer-aktive Skills (caveman, ponytail, humanizer bei Texten für andere) nie erfragen.
+
 # 📋 PLAN-NACHFRAGE BEI KOMPLEXEN TASKS — IMMER
 
 Wenn eine Aufgabe **komplex** ist, NICHT direkt drauflos coden. Stattdessen kurz nachfragen: **„Das ist größer — sollen wir das mit /plan strukturieren?"** (kurze Ja/Nein-Frage). Erst bei OK den Plan-Workflow starten. Bei „nein/direkt machen" sofort umsetzen.
