@@ -25,6 +25,14 @@ Erkennungszeichen: „schreib mir eine E-Mail", „schreib mir eine Nachricht an
 
 Sagt der Nutzer „frag den Council“, „Council“, „denk kritisch“, „lass das prüfen“ oder ähnlich → sofort den `llm-council`-Skill verwenden, ohne Rückfrage.
 
+# 🔁 SKILLS & PLUGINS — AUF ALLEN GERÄTEN GLEICH
+
+`~/.claude/skills`, `rules`, `commands`, `agents` sind auf Mac und PC **derselbe iCloud-Ordner** (`claude-config`). Deshalb bei jeder Installation:
+1. **Skill:** immer nach `~/.claude/skills/<name>/` (flach, nicht verschachtelt in einem Repo-Ordner), dann ist er auf beiden Rechnern.
+2. **Plugin:** wird pro Rechner installiert → dem Nutzer sagen, dass er es auf dem anderen Rechner auch installieren muss, und in `index_technik.md` (Memory) unter „Plugins“ eintragen, auf welchem Rechner es fehlt.
+3. **Cloud (GOD MODE):** danach CLAUDE.md + neue Skills ins öffentliche Repo `TMBS-13/claude-config` pushen (nie Memory/Secrets) und den Nutzer bitten, die Versionsnummer im GOD-MODE-Setup-Skript hochzuzählen.
+4. Ändert sich die CLAUDE.md am Mac, muss am PC `claude-sync.ps1` einmal laufen (CLAUDE.md wird dort kopiert, nicht verlinkt).
+
 # 📋 PLAN-NACHFRAGE BEI KOMPLEXEN TASKS — IMMER
 
 Wenn eine Aufgabe **komplex** ist, NICHT direkt drauflos coden. Stattdessen kurz nachfragen: **„Das ist größer — sollen wir das mit /plan strukturieren?"** (kurze Ja/Nein-Frage). Erst bei OK den Plan-Workflow starten. Bei „nein/direkt machen" sofort umsetzen.
