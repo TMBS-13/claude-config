@@ -23,5 +23,18 @@
     }
   },
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__Claude_Browser__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'BLOCKIERT: Claude-Eingebauter-Browser ist aus. Browser-Aufgaben mit Skill fastbrowse im echten Chrome auf dem Laptop: playwright-cli open --browser=chrome URL (unbekannte Seite) oder fb.py (Batch).' >&2; exit 2"
+          }
+        ]
+      }
+    ]
+  }
 }

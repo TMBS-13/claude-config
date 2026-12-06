@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """fb.py – schneller Chromium-Lauf: EIN Start, viele Aktionen, ein Output.
 
-  fb.py URL [aktion ...] [--images] [--profile] [--show] [--timeout MS]
+  fb.py URL [aktion ...] [--images] [--profile] [--headless] [--timeout MS]
 
 Aktionen (in Reihenfolge):
   text[:SEL]        sichtbarer Text (Default body)
@@ -16,6 +16,7 @@ Aktionen (in Reihenfolge):
   links             alle Links (Text -> href)
   title / url       Titel / aktuelle URL
 Standard: Bilder/Fonts/Media blockiert (schneller). --images = alles laden.
+Läuft im echten Google Chrome, sichtbar (--headless = unsichtbar).
 --profile = persistentes Login-Profil (~/.fastbrowse-profile).
 """
 import json, sys, os
@@ -23,13 +24,13 @@ from playwright.sync_api import sync_playwright
 
 BLOCK = {"image", "font", "media"}
 
-def run(url, acts, images, profile, show, timeout):
+def run(url, acts, images, profile, headless, timeout):
     with sync_playwright() as p:
-        kw = dict(headless=not show, viewport={"width": 1280, "height": 800})
+        kw = dict(headless=headless, channel="chrome", viewport={"width": 1280, "height": 800})
         if profile:
             ctx = p.chromium.launch_persistent_context(os.path.expanduser("~/.fastbrowse-profile"), **kw)
         else:
-            ctx = p.chromium.launch(headless=not show).new_context(viewport=kw["viewport"])
+            ctx = p.chromium.launch(headless=headless, channel="chrome").new_context(viewport=kw["viewport"])
         ctx.set_default_timeout(timeout)
         if not images:
             ctx.route("**/*", lambda r: r.abort() if r.request.resource_type in BLOCK else r.continue_())
@@ -56,7 +57,7 @@ def run(url, acts, images, profile, show, timeout):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    flags = {"--images", "--profile", "--show"}
+    flags = {"--images", "--profile", "--headless"}
     f = {x for x in a if x in flags}
     a = [x for x in a if x not in flags]
     t = 15000
@@ -64,4 +65,4 @@ if __name__ == "__main__":
         i = a.index("--timeout"); t = int(a[i + 1]); del a[i:i + 2]
     if not a: sys.exit(__doc__)
     url = a[0] if "://" in a[0] else "https://" + a[0]
-    run(url, a[1:] or ["text"], "--images" in f, "--profile" in f, "--show" in f, t)
+    run(url, a[1:] or ["text"], "--images" in f, "--profile" in f, "--headless" in f, t)
