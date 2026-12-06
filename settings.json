@@ -27,11 +27,11 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "mcp__Claude_Browser__.*",
+        "matcher": "mcp__Claude_Browser__.*|mcp__claude-in-chrome__.*",
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'BLOCKIERT: Claude-Eingebauter-Browser ist aus. Browser-Aufgaben mit Skill fastbrowse im echten Chrome auf dem Laptop: playwright-cli open --browser=chrome URL (unbekannte Seite) oder fb.py (Batch).' >&2; exit 2"
+            "command": "echo 'BLOCKIERT: Claude-Browser-Tools (eingebaut + Claude in Chrome) sind aus. Browser-Aufgaben mit Skill fastbrowse im echten Chrome auf dem Laptop: playwright-cli open URL --browser=chrome --headed (unbekannte Seite) oder fb.py (Batch).' >&2; exit 2"
           }
         ]
       }

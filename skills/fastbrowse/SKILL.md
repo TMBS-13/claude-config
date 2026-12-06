@@ -19,6 +19,5 @@ Beispiel: `fb.py example.com fill:'#q=test' press:Enter wait:.results text:.resu
 
 - Selektoren zuerst per `html`/`links` erkunden, dann alles in EINEN Lauf packen.
 - Bilder/Fonts standardmäßig geblockt → schneller; für Screenshots/Layout `--images`.
-- **Eingebauter Claude-Browser (`mcp__Claude_Browser__*`) ist per Hook gesperrt** – nie versuchen. Immer echter Chrome auf dem Laptop.
-- Browser-MCP (Claude in Chrome) nur noch wenn echte Nutzer-Sitzung/Logins im echten Chrome nötig oder lokaler Dev-Server-Preview.
+- **Eingebauter Claude-Browser (`mcp__Claude_Browser__*`) und Claude in Chrome (`mcp__claude-in-chrome__*`) sind per Hook gesperrt** – nie versuchen. Immer echter Chrome auf dem Laptop via playwright-cli/fb.py (Logins: `--persistent` / `--profile`).
 - Setup auf neuem Rechner: `python3 -m venv ~/.venvs/fastbrowse && ~/.venvs/fastbrowse/bin/pip install playwright` (Chromium-Cache ~/Library/Caches/ms-playwright vorhanden, sonst `~/.venvs/fastbrowse/bin/playwright install chromium`).

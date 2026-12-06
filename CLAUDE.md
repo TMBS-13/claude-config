@@ -102,4 +102,4 @@ Unklar → Technik bzw. `TE ·`. Wechselt das Thema klar zu einer anderen Firma,
 
 # 🌐 BROWSER — IMMER FASTBROWSE, ECHTER CHROME
 
-Bei JEDER Browser-Aufgabe (Seite öffnen/lesen, klicken, ausfüllen, testen) den `fastbrowse`-Skill verwenden: `playwright-cli open URL --browser=chrome --headed` (unbekannte Seite, Text-Snapshot statt Screenshots) bzw. `fb.py` (Batch). Immer im **echten Google Chrome auf dem Laptop**, sichtbar. Den eingebauten Claude-Browser (`mcp__Claude_Browser__*`) nie nutzen — ein Hook sperrt ihn.
+Bei JEDER Browser-Aufgabe (Seite öffnen/lesen, klicken, ausfüllen, testen) den `fastbrowse`-Skill verwenden: `playwright-cli open URL --browser=chrome --headed` (unbekannte Seite, Text-Snapshot statt Screenshots) bzw. `fb.py` (Batch). Immer im **echten Google Chrome auf dem Laptop**, sichtbar. Den eingebauten Claude-Browser (`mcp__Claude_Browser__*`) und Claude in Chrome (`mcp__claude-in-chrome__*`) nie nutzen — ein Hook sperrt beide.
